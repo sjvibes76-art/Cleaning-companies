@@ -60,12 +60,16 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
   return (
     <header className="sticky top-0 z-40 h-16 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:gap-8 lg:px-8">
-        {/* Zone 1: Brand Wordmark */}
+        {/* Zone 1: Linked Brand Logo */}
         <a
-          href="#/"
+          href={BRAND_CONFIG.logoHref || '#/'}
+          aria-label={`${BRAND_CONFIG.businessName} Home`}
           onClick={(e) => {
-            e.preventDefault();
-            handleLinkClick('/');
+            const href = (BRAND_CONFIG.logoHref || '#/').trim();
+            if (!/^https?:\/\//i.test(href)) {
+              e.preventDefault();
+              handleLinkClick(href.replace(/^#/, '') || '/');
+            }
           }}
           className="rounded-lg focus-visible:outline-2 focus-visible:outline-[#0077B6]"
         >

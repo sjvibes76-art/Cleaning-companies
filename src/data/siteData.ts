@@ -17,6 +17,11 @@ export const BRAND_CONFIG = {
   hours: 'Mon-Sat 7:00 AM - 7:00 PM',
   foundedYear: 2014,
   insuranceCoverage: '$2M General Liability & Bonded',
+  // Paste your logo image URL (PNG, SVG, JPG, or local path) below, or leave empty to use the built-in emblem
+  logoUrl: '',
+  logoAlt: 'BrightHome Cleaning logo',
+  // Destination URL when clicking the header/footer logo ('#/' goes to Home, or set an external https:// URL)
+  logoHref: '#/',
 };
 
 export const IMAGES = {

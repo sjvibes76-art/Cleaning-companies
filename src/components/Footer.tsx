@@ -20,7 +20,18 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDiscountModal 
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: Brand & Contact */}
           <div>
-            <a href="#/" onClick={nav('/')} className="inline-block">
+            <a
+              href={BRAND_CONFIG.logoHref || '#/'}
+              aria-label={`${BRAND_CONFIG.businessName} Home`}
+              onClick={(e) => {
+                const href = (BRAND_CONFIG.logoHref || '#/').trim();
+                if (!/^https?:\/\//i.test(href)) {
+                  e.preventDefault();
+                  onNavigate(href.replace(/^#/, '') || '/');
+                }
+              }}
+              className="inline-block rounded-lg focus-visible:outline-2 focus-visible:outline-white"
+            >
               <BrandLogo inverted />
             </a>
             <p className="mt-4 text-sm leading-relaxed text-white/90">
