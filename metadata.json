@@ -1,0 +1,8 @@
+{
+  "name": "BrightHome Cleaning – Spotless Spaces. Happier Homes.",
+  "description": "Full-service residential and commercial cleaning company serving Austin, TX and surrounding areas. Instant online quotes, recurring plans, deep cleaning, and move-out services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
